@@ -1,0 +1,2 @@
+User-agent: *
+Disallow: /aegixon-website/admin.html

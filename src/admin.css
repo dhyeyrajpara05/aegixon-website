@@ -1,0 +1,25 @@
+.admin .nav { position: sticky; }
+.admin__tag { color: var(--blue-2); }
+.admin__user { display: flex; align-items: center; gap: 14px; }
+.admin__user .mono { color: var(--muted); text-transform: none; }
+.admin__main { max-width: 1100px; margin: 0 auto; padding: 40px var(--pad) 80px; display: flex; flex-direction: column; gap: 28px; }
+.admin__bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 22px; }
+.admin__bar h1 { font-size: 40px; margin-bottom: 6px; }
+.admin__bar .mono { color: var(--muted); }
+.admin__actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.admin__file { position: relative; overflow: hidden; }
+.admin__file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.admin__list { display: grid; gap: 16px; }
+.inq { border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; background: rgba(255,255,255,0.02); }
+.inq__head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+.inq__name { font-size: 20px; font-weight: 600; }
+.inq__meta { color: var(--dim); margin-top: 6px; text-transform: none; }
+.inq__btns { display: flex; gap: 10px; }
+.inq__grid { display: grid; grid-template-columns: 130px 1fr; gap: 6px 16px; margin: 18px 0 0; font-size: 14px; }
+.inq__grid dt { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+.inq__grid dd { margin: 0; overflow-wrap: anywhere; }
+.inq__details { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; }
+.admin__keygen { border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px; }
+.admin__keygen summary { cursor: pointer; color: var(--blue-2); }
+.admin__keygen > div { display: grid; gap: 14px; margin-top: 16px; color: var(--muted); }
+.admin__keygen textarea { font-family: var(--mono); font-size: 12px; }

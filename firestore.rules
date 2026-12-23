@@ -1,0 +1,60 @@
+rules_version = '2';
+
+// AEGIXON enquiry store.
+// - Anyone signed in with a verified Google account can CREATE one encrypted
+//   enquiry, at most once every 10 minutes.
+// - Nobody but the owner can read, list or delete enquiries.
+// - Nobody can edit an enquiry after it is written.
+// Replace OWNER_EMAIL@gmail.com with the Google account you will use on admin.html.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedInWithGoogle() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+
+    function isOwner() {
+      return signedInWithGoogle()
+        && request.auth.token.email in ['OWNER_EMAIL@gmail.com'];
+    }
+
+    match /inquiries/{id} {
+      allow create: if signedInWithGoogle()
+        && request.resource.data.keys().hasOnly(['uid', 'createdAt', 'v', 'alg', 'kid', 'wk', 'iv', 'ct'])
+        && request.resource.data.keys().hasAll(['uid', 'createdAt', 'v', 'alg', 'kid', 'wk', 'iv', 'ct'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.v == 1
+        && request.resource.data.alg == 'RSA-OAEP-256+A256GCM'
+        && request.resource.data.kid is string && request.resource.data.kid.size() == 16
+        && request.resource.data.wk is string && request.resource.data.wk.size() <= 1024
+        && request.resource.data.iv is string && request.resource.data.iv.size() == 16
+        && request.resource.data.ct is string && request.resource.data.ct.size() <= 40000
+        // must be written in the same batch as a fresh throttle marker
+        && getAfter(/databases/$(database)/documents/throttle/$(request.auth.uid)).data.last == request.time;
+
+      allow get, list, delete: if isOwner();
+      allow update: if false;
+    }
+
+    match /throttle/{uid} {
+      allow create: if signedInWithGoogle()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['last'])
+        && request.resource.data.last == request.time;
+      allow update: if signedInWithGoogle()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['last'])
+        && request.resource.data.last == request.time
+        && resource.data.last < request.time - duration.value(10, 'm');
+      allow read, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

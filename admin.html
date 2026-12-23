@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!--CSP-->
+  <meta name="referrer" content="no-referrer" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>AEGIXON - Enquiry Console</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body class="admin">
+  <header class="nav is-scrolled">
+    <a class="nav__brand" href="./" aria-label="AEGIXON home">
+      <img src="/brand/aegixon-emblem.svg" alt="" width="26" height="28" />
+      <span>AEGIXON</span>
+    </a>
+    <span class="mono admin__tag">Enquiry console</span>
+    <div class="admin__user">
+      <span class="mono" id="a-email"></span>
+      <button class="btn btn--ghost btn--sm" id="a-signin" type="button">Sign in with Google</button>
+      <button class="btn btn--ghost btn--sm" id="a-signout" type="button" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main class="admin__main">
+    <p class="panel__notice" id="a-notice" hidden></p>
+
+    <section class="admin__bar">
+      <div>
+        <h1>Enquiries</h1>
+        <p class="mono" id="a-count">Sign in with the owner account to load enquiries.</p>
+      </div>
+      <div class="admin__actions">
+        <label class="btn btn--ghost btn--sm admin__file">
+          Load private key
+          <input type="file" id="a-key" accept="application/json,.json" />
+        </label>
+        <span class="mono" id="a-keystate">Key: not loaded</span>
+        <button class="btn btn--ghost btn--sm" id="a-refresh" type="button" disabled>Refresh</button>
+      </div>
+    </section>
+
+    <section id="a-list" class="admin__list" aria-live="polite"></section>
+
+    <details class="admin__keygen">
+      <summary class="mono">Key setup: generate a new encryption key pair</summary>
+      <div>
+        <p>Run this once, on your own computer. The private key is downloaded to this device and never uploaded anywhere. Keep it somewhere safe (a password manager or an encrypted drive): if you lose it, enquiries encrypted to it cannot be read.</p>
+        <button class="btn btn--solid btn--sm" id="a-gen" type="button">Generate key pair</button>
+        <p class="mono" id="a-genstate"></p>
+        <label class="field" id="a-pubwrap" hidden>
+          <span>Public key: paste this into src/config.js as ownerPublicKeyJwk</span>
+          <textarea id="a-pub" rows="6" readonly></textarea>
+        </label>
+      </div>
+    </details>
+  </main>
+
+  <template id="row">
+    <article class="inq">
+      <header class="inq__head">
+        <div>
+          <h2 class="inq__name"></h2>
+          <p class="mono inq__meta"></p>
+        </div>
+        <div class="inq__btns">
+          <a class="btn btn--ghost btn--sm inq__reply" target="_blank" rel="noopener noreferrer">Reply</a>
+          <button class="btn btn--ghost btn--sm inq__del" type="button">Delete</button>
+        </div>
+      </header>
+      <dl class="inq__grid"></dl>
+      <p class="inq__details"></p>
+    </article>
+  </template>
+
+  <script type="module" src="/src/admin.js"></script>
+</body>
+</html>
