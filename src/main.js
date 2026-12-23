@@ -4,8 +4,68 @@ import { isFirebaseConfigured, ownerPublicKeyJwk } from "./config.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 
+/* ---------- loader ---------- */
+(function runLoader() {
+  const el = $("#loader");
+  if (!el) return;
+  document.body.classList.add("is-loading");
+  const log = $("#loader-log"), fill = $("#loader-fill"), pct = $("#loader-pct");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let seen = false;
+  try { seen = sessionStorage.getItem("agx-booted") === "1"; sessionStorage.setItem("agx-booted", "1"); } catch { /* storage blocked */ }
+  const total = reduce ? 300 : seen ? 700 : 2000;
+  const steps = [
+    "Loading modules",
+    "Applying content security policy",
+    "Verifying TLS channel",
+    "Starting secure runtime",
+    "Ready",
+  ];
+  let loaded = document.readyState === "complete";
+  addEventListener("load", () => { loaded = true; }, { once: true });
+  const t0 = performance.now();
+  let shown = 0;
+  const addLine = (text) => {
+    const li = document.createElement("li");
+    const a = document.createElement("span");
+    const b = document.createElement("b");
+    a.textContent = "> " + text;
+    b.textContent = "ok";
+    li.append(a, b);
+    log.append(li);
+    while (log.children.length > 4) log.firstElementChild.remove();
+  };
+  const finish = () => {
+    el.classList.add("is-done");
+    document.body.classList.remove("is-loading");
+    setTimeout(() => el.remove(), 1000);
+  };
+  const tick = (now) => {
+    let p = Math.min(1, (now - t0) / total);
+    if (!loaded && now - t0 < 6000) p = Math.min(p, 0.92);
+    const eased = 1 - Math.pow(1 - p, 2);
+    fill.style.width = `${(eased * 100).toFixed(1)}%`;
+    pct.textContent = `${Math.round(eased * 100)}%`;
+    const due = Math.min(steps.length, Math.floor(eased * steps.length + 0.001));
+    while (shown < due) addLine(steps[shown++]);
+    if (p >= 1) setTimeout(finish, reduce ? 0 : 260);
+    else requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+})();
+
 /* ---------- visuals ---------- */
 startHalo($("#halo"));
+
+// Pipeline lines tick in one by one when the code window scrolls into view.
+const pipe = $("#pipeline");
+if (pipe) {
+  [...pipe.children].forEach((li, i) => li.style.setProperty("transition-delay", `${i * 220}ms`));
+  const po = new IntersectionObserver((es) => {
+    if (es.some((e) => e.isIntersecting)) { pipe.classList.add("on"); po.disconnect(); }
+  }, { threshold: 0.4 });
+  po.observe(pipe);
+}
 
 const nav = $(".nav");
 const onScroll = () => nav.classList.toggle("is-scrolled", scrollY > 30);
@@ -40,7 +100,7 @@ if (stmt) {
 const io = new IntersectionObserver((entries) => {
   for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
 }, { threshold: 0.12 });
-document.querySelectorAll(".section__head, .card, .pillars li, .steps li, .panel").forEach((el, i) => {
+document.querySelectorAll(".section__head, .card, .checks li, .ide, .case, .steps li, .plan, .faq__list, .band__inner, .metric, .panel").forEach((el, i) => {
   el.classList.add("rv");
   el.style.transitionDelay = `${(i % 3) * 80}ms`;
   io.observe(el);
