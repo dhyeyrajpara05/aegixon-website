@@ -7,10 +7,10 @@
 // See SETUP.md for how to fill these in.
 
 export const firebaseConfig = {
-  apiKey: "REPLACE_ME",
-  authDomain: "REPLACE_ME.firebaseapp.com",
-  projectId: "REPLACE_ME",
-  appId: "REPLACE_ME",
+  apiKey: "AIzaSyBk8u7g83EI-fl79Uwlmc1nVN1jyFSsWl8",
+  authDomain: "aegixon-web.firebaseapp.com",
+  projectId: "aegixon-web",
+  appId: "1:197840001461:web:df96762d48ae6036a561fc",
 };
 
 // Paste the public key JSON shown by admin.html -> "Generate key pair".

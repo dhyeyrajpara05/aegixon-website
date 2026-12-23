@@ -1,5 +1,7 @@
 # Switching on the secure project form
 
+> Status: steps 1, 2 and 4 are done (Firebase project `aegixon-web`, Google sign-in, Firestore in asia-south1 Mumbai, rules published, owner `drajpara2005@gmail.com`). Only step 3, your key pair, remains.
+
 The site is live without this, but the "Start a project" form stays closed until
 three things are in place: a Firebase project (Google sign-in + database), your
 encryption key pair, and the access rules. About 15 minutes, all free tier.
@@ -26,7 +28,7 @@ identifiers, not secrets, so they are safe to commit.
 
 ## 4. Lock down the database
 
-1. Open `firestore.rules`, replace `OWNER_EMAIL@gmail.com` with the Google account you will read enquiries with.
+1. Open `firestore.rules`, the owner account is set to `drajpara2005@gmail.com`; change it there if needed.
 2. In the Firebase console go to **Firestore Database > Rules**, paste the whole file, and click **Publish**.
 
 ## 5. Ship it
